@@ -1,0 +1,56 @@
+data/
+node_modules/
+# ── GİZLİ / KİŞİSEL VERİ — ASLA YÜKLENMEZ ──────────────────────────
+data/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.p8
+*.keystore
+*.jks
+*.mobileprovision
+GoogleService-Info.plist
+google-services.json
+
+# ── Kurulumla yeniden indirilenler ─────────────────────────────────
+node_modules/
+Pods/
+.swiftpm/
+
+# ── Capacitor'ın ürettiği klasörler (npm run android / ios ile yeniden oluşur)
+mobile/android/
+mobile/ios/
+
+# ── Derleme çıktıları ──────────────────────────────────────────────
+build/
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+DerivedData/
+*.apk
+*.aab
+*.ipa
+*.hprof
+
+# ── Editör / sistem dosyaları ──────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/
+*.iml
+local.properties
+xcuserdata/
+*.xcuserstate
+__MACOSX/
+
+# ── Geçici / büyük dosyalar ────────────────────────────────────────
+*.log
+*.tmp
+*.zip
+*.pptx
+coverage/

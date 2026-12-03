@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>MAKS Filo</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>Personel kartındaki NFC çipini okumak ve karta kod yazmak için.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_maksfilo._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Plaka ve personel kartı QR kodunu okutmak, araç fotoğrafı ve videosu çekmek için kamera kullanılır.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>MAKS Filo'ya Face ID ile hızlı ve güvenli giriş için.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>MAKS Filo sunucusuna aynı Wi-Fi ağındaki bilgisayardan bağlanmak için.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Uygulama kapalıyken de araç takibinin sürmesi için konum izni gerekir.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Müsait araçları haritada göstermek, güzergâh çizmek ve araç sizdeyken gidilen km'yi hesaplamak için konum kullanılır.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Araç videosu çekerken ses kaydı için.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Araç fotoğrafını galeriden seçebilmeniz için.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+</dict>
+</plist>

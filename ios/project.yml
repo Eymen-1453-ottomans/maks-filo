@@ -1,0 +1,69 @@
+# MAKS Filo – iOS uygulaması (XcodeGen proje tanımı)
+# Tek uygulama: açılışta "Personel mi, Yönetici mi?" sorulur. Paneller ve sunucu portları ayrıdır.
+# Mac'te:  brew install xcodegen   →   cd ios   →   xcodegen   →   open MAKSFilo.xcodeproj
+name: MAKSFilo
+options:
+  bundleIdPrefix: tr.com.maks
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "2"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_PREVIEWS: YES
+
+targets:
+  MAKSFilo:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+      - path: Personel
+      - path: Yonetici
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: MAKS Filo
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortraitUpsideDown]
+        UIBackgroundModes: [location]
+        NSLocationWhenInUseUsageDescription: Müsait araçları haritada göstermek, güzergâh çizmek ve araç sizdeyken gidilen km'yi hesaplamak için konum kullanılır.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Uygulama kapalıyken de araç takibinin sürmesi için konum izni gerekir.
+        NSCameraUsageDescription: Plaka ve personel kartı QR kodunu okutmak, araç fotoğrafı ve videosu çekmek için kamera kullanılır.
+        NSMicrophoneUsageDescription: Araç videosu çekerken ses kaydı için.
+        NSPhotoLibraryUsageDescription: Araç fotoğrafını galeriden seçebilmeniz için.
+        NFCReaderUsageDescription: Personel kartındaki NFC çipini okumak ve karta kod yazmak için.
+        NSFaceIDUsageDescription: MAKS Filo'ya Face ID ile hızlı ve güvenli giriş için.
+        # Not: NSAllowsLocalNetworking eklenirse iOS NSAllowsArbitraryLoads'u yok sayar ve http://192.168… adresleri engellenir
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSBonjourServices: [_maksfilo._tcp]
+        NSLocalNetworkUsageDescription: MAKS Filo sunucusuna aynı Wi-Fi ağındaki bilgisayardan bağlanmak için.
+    # NFC için (ücretli Apple Developer hesabı gerekir) şu 3 satırın başındaki # işaretini kaldırın:
+    # entitlements:
+    #   path: App/MAKSFilo.entitlements
+    #   properties: { com.apple.developer.nfc.readersession.formats: [NDEF, TAG] }
+    preBuildScripts:
+      - name: "Sunucu adresini yaz (Mac IP)"
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - $(SRCROOT)/Shared/BuildHost.swift
+        script: |
+          IP=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || echo "")
+          F="$SRCROOT/Shared/BuildHost.swift"
+          NEW=$(printf '// Otomatik: derlemeyi yapan Mac in yerel IP adresi. Her derlemede yeniden yazilir.\nlet BUILD_HOST = "%s"' "$IP")
+          if [ "$(cat "$F" 2>/dev/null)" != "$NEW" ]; then printf '%s\n' "$NEW" > "$F"; fi
+          echo "MAKS Filo sunucu IP: $IP"
+    settings:
+      base:
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        PRODUCT_BUNDLE_IDENTIFIER: tr.com.maks.filo
+        PRODUCT_NAME: MAKSFilo
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

@@ -1,0 +1,17 @@
+{
+  "name": "maks-filo",
+  "version": "1.0.0",
+  "description": "MAKS Filo - Araç teslim alma ve filo takip uygulaması",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}
